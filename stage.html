@@ -156,9 +156,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -166,41 +166,16 @@ const CLIPS={
   },
   {
    "a": "wait",
-   "ms": 1800
-  },
-  {
-   "a": "scroll",
-   "y": 600,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 1500,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 2500,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 3400,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 4300,
-   "ms": 3200
+   "ms": 1500
   },
   {
    "a": "scroll",
    "y": 4950,
-   "ms": 3200
+   "ms": 17000
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 1800
   }
  ],
  "clip2": [
@@ -212,9 +187,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -222,60 +197,65 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#residences",
-   "off": 60,
-   "ms": 2200
+   "to": "#residences .ex > div:first-child",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
-   "ms": 1000
+   "ms": 900
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"13\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"6\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "click",
    "to": ".tabs [data-blk=\"B\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "scroll",
-   "by": 420,
+   "to": "#residences .plan",
+   "center": true,
    "ms": 1800
+  },
+  {
+   "a": "wait",
+   "ms": 1800
+  },
+  {
+   "a": "scroll",
+   "to": "#residences .room",
+   "center": true,
+   "ms": 1600
   },
   {
    "a": "wait",
@@ -284,11 +264,10 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"kitchen\"]",
-   "z": 1.4,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600
+   "after": 500,
+   "nozoom": true
   },
   {
    "a": "wait",
@@ -297,11 +276,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"master\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -311,11 +288,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"bath\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -325,11 +300,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"drawing\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -346,9 +319,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -356,9 +329,9 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#amenities",
-   "off": 60,
-   "ms": 2200
+   "to": "#amenities .am",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
@@ -367,11 +340,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"club\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -381,11 +352,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"celestia\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -395,11 +364,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"elysian\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -416,9 +383,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -426,9 +393,9 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#location",
-   "off": 60,
-   "ms": 2200
+   "to": "#location .rows",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
@@ -446,13 +413,13 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#visit",
-   "off": 60,
+   "to": "#vf",
+   "center": true,
    "ms": 2200
   },
   {
    "a": "wait",
-   "ms": 1000
+   "ms": 900
   },
   {
    "a": "type",
@@ -480,9 +447,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -490,41 +457,16 @@ const CLIPS={
   },
   {
    "a": "wait",
-   "ms": 1800
-  },
-  {
-   "a": "scroll",
-   "y": 600,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 1500,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 2500,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 3400,
-   "ms": 3200
-  },
-  {
-   "a": "scroll",
-   "y": 4300,
-   "ms": 3200
+   "ms": 1500
   },
   {
    "a": "scroll",
    "y": 4950,
-   "ms": 3200
+   "ms": 17000
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 1800
   },
   {
    "a": "cut"
@@ -537,9 +479,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -547,60 +489,65 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#residences",
-   "off": 60,
-   "ms": 2200
+   "to": "#residences .ex > div:first-child",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
-   "ms": 1000
+   "ms": 900
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"13\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"6\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "click",
    "to": ".tabs [data-blk=\"B\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 800
   },
   {
    "a": "scroll",
-   "by": 420,
+   "to": "#residences .plan",
+   "center": true,
    "ms": 1800
+  },
+  {
+   "a": "wait",
+   "ms": 1800
+  },
+  {
+   "a": "scroll",
+   "to": "#residences .room",
+   "center": true,
+   "ms": 1600
   },
   {
    "a": "wait",
@@ -609,11 +556,10 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"kitchen\"]",
-   "z": 1.4,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600
+   "after": 500,
+   "nozoom": true
   },
   {
    "a": "wait",
@@ -622,11 +568,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"master\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -636,11 +580,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"bath\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -650,11 +592,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#chips [data-r=\"drawing\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -672,9 +612,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -682,9 +622,9 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#amenities",
-   "off": 60,
-   "ms": 2200
+   "to": "#amenities .am",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
@@ -693,11 +633,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"club\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -707,11 +645,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"celestia\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -721,11 +657,9 @@ const CLIPS={
   {
    "a": "click",
    "to": "#aTabs [data-a=\"elysian\"]",
-   "z": 1.5,
-   "hold": 800,
-   "out": 120,
+   "hold": 700,
    "mv": 1000,
-   "after": 600,
+   "after": 500,
    "nozoom": true
   },
   {
@@ -743,9 +677,9 @@ const CLIPS={
   },
   {
    "a": "waitfor",
-   "imgs": true,
-   "max": 8000,
-   "after": 800
+   "sel": "#ready",
+   "max": 20000,
+   "after": 700
   },
   {
    "a": "mark",
@@ -753,9 +687,9 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#location",
-   "off": 60,
-   "ms": 2200
+   "to": "#location .rows",
+   "center": true,
+   "ms": 2400
   },
   {
    "a": "wait",
@@ -773,13 +707,13 @@ const CLIPS={
   },
   {
    "a": "scroll",
-   "to": "#visit",
-   "off": 60,
+   "to": "#vf",
+   "center": true,
    "ms": 2200
   },
   {
    "a": "wait",
-   "ms": 1000
+   "ms": 900
   },
   {
    "a": "type",
