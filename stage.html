@@ -1363,4 +1363,61 @@ try{localStorage.removeItem('stg_scr')}catch(e){}
 $('#rs').click();
 $('#info').textContent='[BUILD clips-v18-cine] '+(isApp()?'App mode ON (fullscreen app) - recording ke liye best.':'Tip: Chrome menu > Install app, phir "Parda Stage" icon se kholo. Isse fullscreen + landscape bina black screen ke milta hai.');
 syncModeUI();layout();drawCur();requestAnimationFrame(tick);
-</script></body></html>
+</script></body></html><script>
+(() => {
+  function startRec() {
+    const c = document.querySelector("canvas");
+    if (!c) return setTimeout(startRec, 300);
+    const mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+    const rec = new MediaRecorder(c.captureStream(60), { mimeType: mime, videoBitsPerSecond: 25000000 });
+    const chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = async () => {
+      const ext = mime.includes("mp4") ? "mp4" : "webm";
+      const blob = new Blob(chunks, { type: mime });
+      const mb = (blob.size / 1048576).toFixed(1);
+      pill(`Recorded ${mb} MB. Uploading...`);
+      try {
+        const s = await (await fetch("https://api.gofile.io/servers")).json();
+        const fd = new FormData();
+        fd.append("file", blob, `aarambh-showcase.${ext}`);
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://${s.data.servers[0].name}.gofile.io/contents/uploadfile`);
+        xhr.upload.onprogress = e => e.lengthComputable && pill(`Uploading (${mb} MB): ${Math.round(e.loaded/e.total*100)}%`);
+        xhr.onload = () => {
+          const r = JSON.parse(xhr.responseText);
+          if (r.status === "ok") {
+            navigator.clipboard?.writeText(r.data.downloadPage).catch(()=>{});
+            pill(`DONE! Copied:<br><a href="${r.data.downloadPage}" target="_blank" style="color:#4ade80">${r.data.downloadPage}</a>`);
+          } else dl(blob, ext);
+        };
+        xhr.onerror = () => dl(blob, ext);
+        xhr.send(fd);
+      } catch { dl(blob, ext); }
+    };
+    rec.start(1000);
+    window.__rec = rec;
+  }
+  let taps = 0, t = null;
+  window.addEventListener("pointerdown", () => {
+    taps++; clearTimeout(t);
+    if (taps >= 3) { taps = 0; window.__rec?.state === "recording" && window.__rec.stop(); }
+    else t = setTimeout(() => taps = 0, 650);
+  }, true);
+  function pill(h) {
+    let b = document.getElementById("rec-pill");
+    if (!b) {
+      b = document.createElement("div"); b.id = "rec-pill";
+      Object.assign(b.style, { position:"fixed", top:"16px", right:"16px", zIndex:999999, background:"rgba(0,0,0,.9)", color:"#fff", padding:"12px", borderRadius:"10px", fontSize:"13px", maxWidth:"300px", wordBreak:"break-all" });
+      document.body.appendChild(b);
+    }
+    b.innerHTML = h;
+  }
+  function dl(b, ext) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+    a.download = `aarambh-showcase.${ext}`; a.click();
+    pill("Saved to device Downloads!");
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", startRec) : startRec();
+})();
+</script>
