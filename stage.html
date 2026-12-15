@@ -157,8 +157,8 @@ const CLIPS={
   {
    "a": "waitfor",
    "sel": "#ready",
-   "max": 20000,
-   "after": 700
+   "max": 8000,
+   "after": 400
   },
   {
    "a": "mark",
@@ -188,8 +188,8 @@ const CLIPS={
   {
    "a": "waitfor",
    "sel": "#ready",
-   "max": 20000,
-   "after": 700
+   "max": 8000,
+   "after": 400
   },
   {
    "a": "mark",
@@ -320,8 +320,8 @@ const CLIPS={
   {
    "a": "waitfor",
    "sel": "#ready",
-   "max": 20000,
-   "after": 700
+   "max": 8000,
+   "after": 400
   },
   {
    "a": "mark",
@@ -384,8 +384,8 @@ const CLIPS={
   {
    "a": "waitfor",
    "sel": "#ready",
-   "max": 20000,
-   "after": 700
+   "max": 8000,
+   "after": 400
   },
   {
    "a": "mark",
@@ -448,8 +448,8 @@ const CLIPS={
   {
    "a": "waitfor",
    "sel": "#ready",
-   "max": 20000,
-   "after": 700
+   "max": 8000,
+   "after": 400
   },
   {
    "a": "mark",
@@ -469,19 +469,14 @@ const CLIPS={
    "ms": 1800
   },
   {
-   "a": "cut"
+   "a": "cut",
+   "reload": false
   },
   {
    "a": "auto",
    "z": 0,
    "out": 120,
    "hold": 0
-  },
-  {
-   "a": "waitfor",
-   "sel": "#ready",
-   "max": 20000,
-   "after": 700
   },
   {
    "a": "mark",
@@ -602,19 +597,14 @@ const CLIPS={
    "ms": 1500
   },
   {
-   "a": "cut"
+   "a": "cut",
+   "reload": false
   },
   {
    "a": "auto",
    "z": 0,
    "out": 120,
    "hold": 0
-  },
-  {
-   "a": "waitfor",
-   "sel": "#ready",
-   "max": 20000,
-   "after": 700
   },
   {
    "a": "mark",
@@ -667,19 +657,14 @@ const CLIPS={
    "ms": 1800
   },
   {
-   "a": "cut"
+   "a": "cut",
+   "reload": false
   },
   {
    "a": "auto",
    "z": 0,
    "out": 120,
    "hold": 0
-  },
-  {
-   "a": "waitfor",
-   "sel": "#ready",
-   "max": 20000,
-   "after": 700
   },
   {
    "a": "mark",
@@ -801,8 +786,12 @@ function moveTo(x,y,ms){const x0=cur.x,y0=cur.y,dx=x-x0,dy=y-y0,cx=x0+dx/2-dy*.1
   cur.x=q*q*x0+2*q*p*cx+p*p*x;cur.y=q*q*y0+2*q*p*cy+p*p*y;drawCur();p<1?requestAnimationFrame(f):res()})(t0)})}
 /* tell the page this scroll is intentional (app.js 'no ghost scrolling' guard reverts scrolls without a recent input event inside the iframe) */
 function markScroll(){try{const w=Wn();if(!w)return;w.__stageScrollAt=Date.now();w.dispatchEvent(new w.Event('pointermove'))}catch(e){}}
-function scrollTo(y,ms,el){const w=el||Wn(),y0=el?el.scrollTop:w.scrollY;return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();
- markScroll();const p=ease(Math.min(1,(n-t0)/ms)),v=y0+(y-y0)*p;el?el.scrollTop=v:w.scrollTo(0,v);p<1?requestAnimationFrame(f):res()})(t0)})}
+function scrollTo(y,ms,el){const w=el||Wn(),d=D();try{if(!el&&d&&d.documentElement)d.documentElement.style.scrollBehavior='auto';if(el)el.style.scrollBehavior='auto'}catch(e){}
+ const y0=el?el.scrollTop:(w.scrollY||(d&&d.documentElement?d.documentElement.scrollTop:0)||0);
+ return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();
+ markScroll();const p=ease(Math.min(1,(n-t0)/ms)),v=y0+(y-y0)*p;
+ if(el){el.scrollTop=v}else{try{w.scrollTo({top:v,left:0,behavior:'instant'})}catch(e){w.scrollTo(0,v)}}
+ p<1?requestAnimationFrame(f):res()})(t0)})}
 function scrollHTo(x,ms,el){const x0=el.scrollLeft;return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();
  const p=ease(Math.min(1,(n-t0)/ms));el.scrollLeft=x0+(x-x0)*p;p<1?requestAnimationFrame(f):res()})(t0)})}
 function scroller(e){for(let n=e;n&&n!==D().body&&n!==D().documentElement;n=n.parentElement){const o=Wn().getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll'||o==='overlay')&&n.scrollHeight>n.clientHeight+4)return n}return null}
@@ -1265,12 +1254,13 @@ function loadSite(path,intro=true,keep=false,instant=false){
   fade.style.transition='none';fade.style.opacity=instant?0:1;newFrame();
   setTimeout(()=>{ifr.src=path+(path.includes('?')?'&':'?')+'stage='+Date.now();const t0=Date.now();
    let done=false;
-   const finish=()=>{if(done)return;done=true;clearInterval(iv);patchDoc();liteCss();try{initHref=Wn().location.href}catch(e){}if(manualOn)bindManual();
+   const apply=()=>{patchDoc();liteCss();try{initHref=Wn().location.href}catch(e){}if(manualOn)bindManual()};
+   const finish=()=>{if(done)return;done=true;clearInterval(iv);apply();
     if(keep)return res();if(instant){fade.style.opacity=0;return res()}
     setTimeout(()=>{fade.style.transition='opacity .3s';fade.style.opacity=0;res()},intro?100:500)};
-   const iv=setInterval(()=>{let ok=0;try{const d=ifr.contentDocument;ok=d&&d.body&&d.readyState!=='loading'&&d.location.href.indexOf('about:blank')<0}catch(e){}
-    if(ok||Date.now()-t0>6000)finish()},30);
-   ifr.addEventListener('load',()=>{if(Date.now()-t0>150)finish()},{once:true});
+   const iv=setInterval(()=>{let ok=0;try{const d=ifr.contentDocument;ok=d&&d.body&&d.body.children.length>0&&d.readyState!=='loading'&&d.location.href.indexOf('about:blank')<0}catch(e){}
+    if(ok||Date.now()-t0>12000)finish()},40);
+   ifr.addEventListener('load',()=>{apply();if(Date.now()-t0>120)finish()});
   },60)})}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 async function start(){if(running)return;
@@ -1286,10 +1276,10 @@ async function start(){if(running)return;
  layout();$('#panel').classList.add('h');curEl.classList.remove('on');resetCam();auto.z=0;
  fade.style.transition='none';fade.style.opacity=1;
  const n=+$('#cdn').value||5,cd=$('#cd');cd.style.display='flex';
- const pre=isInteractive?Promise.resolve():loadSite($('#path').value,false,true);
+ const pre=loadSite($('#path').value,true,true,isInteractive);
  for(let i=n;i>0&&!abort;i--){cd.textContent=i;await sleep(1000)}
  await pre;cd.style.display='none';
- if(!abort)await loadSite($('#path').value,true,false,isInteractive);
+ if(!abort){patchDoc();liteCss();fade.style.transition='opacity .3s';fade.style.opacity=0;await sleep(250)}
  if(isInteractive){
   if(!abort){
    fade.style.opacity=0;
@@ -1314,9 +1304,9 @@ async function start(){if(running)return;
 let tap=0;$('#stop').onclick=()=>{const n=Date.now();if(n-tap<500){if(running){abort=true;$('#cd').style.display='none'}else{fade.style.opacity=0;$('#panel').classList.remove('h')}}tap=n};
 $('#go').onclick=start;
 const loadClip=()=>{$('#scr').value=JSON.stringify(CLIPS[$('#clip').value]||CLIPS.clip1,null,1)};$('#clip').onchange=loadClip;$('#rs').onclick=loadClip;
-/* BUILD clips-v16-1080p: script ab kabhi browser memory se restore nahi hoti - hamesha is file ka DEF load hota hai */
+/* BUILD clips-v17-fix: script ab kabhi browser memory se restore nahi hoti - hamesha is file ka DEF load hota hai */
 try{localStorage.removeItem('stg_scr')}catch(e){}
 $('#rs').click();
-$('#info').textContent='[BUILD clips-v16-1080p] '+(isApp()?'App mode ON (fullscreen app) - recording ke liye best.':'Tip: Chrome menu > Install app, phir "Parda Stage" icon se kholo. Isse fullscreen + landscape bina black screen ke milta hai.');
+$('#info').textContent='[BUILD clips-v17-fix] '+(isApp()?'App mode ON (fullscreen app) - recording ke liye best.':'Tip: Chrome menu > Install app, phir "Parda Stage" icon se kholo. Isse fullscreen + landscape bina black screen ke milta hai.');
 syncModeUI();layout();drawCur();requestAnimationFrame(tick);
 </script></body></html>
