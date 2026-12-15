@@ -224,10 +224,11 @@ Promoter: Vision Realty (Aarambh Group). Architect: Nirav Vaghasiya, Urban Sense
 
 <script>
 (function(){
-var N=110,P='frames/f',cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high',im=[],ld=0,cur=-1,sm=0;
+if(location.search.indexOf('stage=')>-1)document.documentElement.style.scrollBehavior='auto';
+var N=110,P='frames/f',cv=document.getElementById('cv'),cx=cv.getContext('2d'),im=[],ld=0,cur=-1,sm=0,rdy=0;
 var sc=document.getElementById('scene'),bar=document.getElementById('bar'),nav=document.getElementById('nav'),hint=document.getElementById('hint');
 var caps=[].slice.call(document.querySelectorAll('.cap'));
-function sz(){var d=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cur=-1;dr(sm)}
+function sz(){var d=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cur=-1;dr(sm)}
 function ok(x){return x&&x.complete&&x.naturalWidth}
 function pick(i){var x=im[i];if(ok(x))return x;for(var k=1;k<N;k++){if(ok(im[i-k]))return im[i-k];if(ok(im[i+k]))return im[i+k]}return null}
 function put(x){var s=Math.max(cv.width/x.naturalWidth,cv.height/x.naturalHeight),w=x.naturalWidth*s,hh=x.naturalHeight*s;cx.drawImage(x,(cv.width-w)/2,(cv.height-hh)/2,w,hh)}
@@ -238,7 +239,9 @@ function loop(){var p=pr(),t=p*(N-1);sm+=(t-sm)*.18;if(Math.abs(t-sm)<.01)sm=t;d
 hint.style.opacity=p<.03?1:0;nav.classList.toggle('solid',scrollY>innerHeight*4.9);
 caps.forEach(function(c){c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b)});requestAnimationFrame(loop)}
 var o=[];for(var i=0;i<N;i+=4)o.push(i);for(i=0;i<N;i++)if(i%4)o.push(i);
-o.forEach(function(i){var x=new Image();x.decoding='async';x.onload=x.onerror=function(){ld++;if(ld===20){cv.classList.add('on');cur=-1;dr(0)}if(ld===N){var r=document.createElement('i');r.id='ready';r.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(r)}};x.src=P+('00'+(i+1)).slice(-3)+'.webp';im[i]=x});
+function markReady(){if(rdy)return;rdy=1;if(!cv.classList.contains('on')){cv.classList.add('on');cur=-1;dr(sm)}var r=document.createElement('i');r.id='ready';r.style.cssText='display:block;position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(r)}
+o.forEach(function(i){var x=new Image();x.decoding='async';x.onload=x.onerror=function(){ld++;if(ld===12||(i===0&&!cv.classList.contains('on'))){cv.classList.add('on');cur=-1;dr(sm)}if(ld>=28)markReady()};x.src=P+('00'+(i+1)).slice(-3)+'.webp';im[i]=x});
+setTimeout(markReady,4500);
 addEventListener('resize',sz);sz();requestAnimationFrame(loop);
 /* counters */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'',t0=performance.now();
