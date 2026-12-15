@@ -130,7 +130,7 @@ button.g{background:#333}
  <label>Site path <input type="text" id="path" value="index.html"></label>
  <label>Countdown (sec) <input type="number" id="cdn" value="5" min="1" max="15" style="width:70px"></label><br>
  <label>Screen <select id="mode"><option value="auto" selected>Auto Detect (Phone 16:9 / Laptop Full)</option><option value="fit">Fit 1440x900 (premium frame)</option><option value="wide">Wide - poori screen bhare</option><option value="max">1080p Cap (1920x1080 max)</option></select></label><br>
- <label>Pace <select id="pace"><option value="0.9">Fast</option><option value="1" selected>Normal</option><option value="1.2">Slower</option></select></label><br>
+ <label>Pace <select id="pace"><option value="0.75">Quick Reel (0.75x)</option><option value="1" selected>Presentation Slow (1.0x)</option><option value="1.35">Ultra Slow Showcase (1.35x)</option></select></label><br>
  <label><input type="checkbox" id="fr"> Frame + gradient</label>
  <label><input type="checkbox" id="bl"> Motion blur</label>
  <label><input type="checkbox" id="lite" checked> Lite effects (smooth video)</label>
@@ -166,16 +166,44 @@ const CLIPS={
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2400
   },
   {
    "a": "scroll",
-   "y": 4950,
-   "ms": 17000
+   "scene": 0.34,
+   "ms": 7500
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 2000
+  },
+  {
+   "a": "scroll",
+   "scene": 0.58,
+   "ms": 7000
+  },
+  {
+   "a": "wait",
+   "ms": 2000
+  },
+  {
+   "a": "scroll",
+   "scene": 0.96,
+   "ms": 8500
+  },
+  {
+   "a": "wait",
+   "ms": 2400
+  },
+  {
+   "a": "scroll",
+   "to": ".stats",
+   "center": true,
+   "ms": 3200
+  },
+  {
+   "a": "wait",
+   "ms": 3200
   }
  ],
  "clip2": [
@@ -199,115 +227,115 @@ const CLIPS={
    "a": "scroll",
    "to": "#residences .ex > div:first-child",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 1800
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"13\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"6\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "click",
    "to": ".tabs [data-blk=\"B\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "scroll",
    "to": "#residences .plan",
    "center": true,
-   "ms": 1800
+   "ms": 2800
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 3400
   },
   {
    "a": "scroll",
    "to": "#residences .room",
    "center": true,
-   "ms": 1600
+   "ms": 2600
   },
   {
    "a": "wait",
-   "ms": 700
+   "ms": 2200
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"kitchen\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"master\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"bath\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"drawing\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2600
   }
  ],
  "clip3": [
@@ -331,47 +359,47 @@ const CLIPS={
    "a": "scroll",
    "to": "#amenities .am",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"club\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3400
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"celestia\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3400
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"elysian\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 2400
   }
  ],
  "clip4": [
@@ -395,47 +423,53 @@ const CLIPS={
    "a": "scroll",
    "to": "#location .rows",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3600
   },
   {
    "a": "scroll",
    "to": "#rera",
    "center": true,
-   "ms": 2200
+   "ms": 3200
   },
   {
    "a": "wait",
-   "ms": 2000
+   "ms": 3400
   },
   {
    "a": "scroll",
    "to": "#vf",
    "center": true,
-   "ms": 2200
+   "ms": 3200
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 1600
   },
   {
    "a": "type",
    "to": "#fn",
    "text": "Rahul Patel",
-   "clear": true
+   "clear": true,
+   "gap": 95
+  },
+  {
+   "a": "wait",
+   "ms": 400
   },
   {
    "a": "type",
    "to": "#fp",
    "text": "98250 00000",
-   "clear": true
+   "clear": true,
+   "gap": 95
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2800
   }
  ],
  "all": [
@@ -457,26 +491,48 @@ const CLIPS={
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2400
   },
   {
    "a": "scroll",
-   "y": 4950,
-   "ms": 17000
+   "scene": 0.34,
+   "ms": 7500
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 2000
+  },
+  {
+   "a": "scroll",
+   "scene": 0.58,
+   "ms": 7000
+  },
+  {
+   "a": "wait",
+   "ms": 2000
+  },
+  {
+   "a": "scroll",
+   "scene": 0.96,
+   "ms": 8500
+  },
+  {
+   "a": "wait",
+   "ms": 2400
+  },
+  {
+   "a": "scroll",
+   "to": ".stats",
+   "center": true,
+   "ms": 3200
+  },
+  {
+   "a": "wait",
+   "ms": 3200
   },
   {
    "a": "cut",
    "reload": false
-  },
-  {
-   "a": "auto",
-   "z": 0,
-   "out": 120,
-   "hold": 0
   },
   {
    "a": "mark",
@@ -486,125 +542,119 @@ const CLIPS={
    "a": "scroll",
    "to": "#residences .ex > div:first-child",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 1800
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"13\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "click",
    "to": "#floors [data-f=\"6\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "click",
    "to": ".tabs [data-blk=\"B\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 800
+   "ms": 2200
   },
   {
    "a": "scroll",
    "to": "#residences .plan",
    "center": true,
-   "ms": 1800
+   "ms": 2800
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 3400
   },
   {
    "a": "scroll",
    "to": "#residences .room",
    "center": true,
-   "ms": 1600
+   "ms": 2600
   },
   {
    "a": "wait",
-   "ms": 700
+   "ms": 2200
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"kitchen\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"master\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"bath\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#chips [data-r=\"drawing\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 500,
+   "mv": 1100,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2600
   },
   {
    "a": "cut",
    "reload": false
-  },
-  {
-   "a": "auto",
-   "z": 0,
-   "out": 120,
-   "hold": 0
   },
   {
    "a": "mark",
@@ -614,57 +664,51 @@ const CLIPS={
    "a": "scroll",
    "to": "#amenities .am",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 3000
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"club\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3400
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"celestia\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3400
   },
   {
    "a": "click",
    "to": "#aTabs [data-a=\"elysian\"]",
-   "hold": 700,
-   "mv": 1000,
-   "after": 500,
+   "hold": 600,
+   "mv": 1200,
+   "after": 400,
    "nozoom": true
   },
   {
    "a": "wait",
-   "ms": 1800
+   "ms": 2400
   },
   {
    "a": "cut",
    "reload": false
-  },
-  {
-   "a": "auto",
-   "z": 0,
-   "out": 120,
-   "hold": 0
   },
   {
    "a": "mark",
@@ -674,47 +718,53 @@ const CLIPS={
    "a": "scroll",
    "to": "#location .rows",
    "center": true,
-   "ms": 2400
+   "ms": 3400
   },
   {
    "a": "wait",
-   "ms": 2200
+   "ms": 3600
   },
   {
    "a": "scroll",
    "to": "#rera",
    "center": true,
-   "ms": 2200
+   "ms": 3200
   },
   {
    "a": "wait",
-   "ms": 2000
+   "ms": 3400
   },
   {
    "a": "scroll",
    "to": "#vf",
    "center": true,
-   "ms": 2200
+   "ms": 3200
   },
   {
    "a": "wait",
-   "ms": 900
+   "ms": 1600
   },
   {
    "a": "type",
    "to": "#fn",
    "text": "Rahul Patel",
-   "clear": true
+   "clear": true,
+   "gap": 95
+  },
+  {
+   "a": "wait",
+   "ms": 400
   },
   {
    "a": "type",
    "to": "#fp",
    "text": "98250 00000",
-   "clear": true
+   "clear": true,
+   "gap": 95
   },
   {
    "a": "wait",
-   "ms": 1500
+   "ms": 2800
   }
  ]
 };
@@ -781,6 +831,7 @@ function find(sel,idx){
  const e=list[idx<0?list.length+idx:(idx||0)];if(!e)throw Error('nahi mila: '+sel);return e}
 const ctr=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}};
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const dolly=p=>{const r=.16;if(p<=0)return 0;if(p>=1)return 1;const v=1/(1-r);if(p<r)return .5*v*p*p/r;if(p>1-r){const q=1-p;return 1-.5*v*q*q/r}return .5*v*r+v*(p-r)};
 function moveTo(x,y,ms){const x0=cur.x,y0=cur.y,dx=x-x0,dy=y-y0,cx=x0+dx/2-dy*.1,cy=y0+dy/2+dx*.1;curEl.classList.add('on');
  return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();const p=ease(Math.min(1,(n-t0)/ms)),q=1-p;
   cur.x=q*q*x0+2*q*p*cx+p*p*x;cur.y=q*q*y0+2*q*p*cy+p*p*y;drawCur();p<1?requestAnimationFrame(f):res()})(t0)})}
@@ -789,7 +840,7 @@ function markScroll(){try{const w=Wn();if(!w)return;w.__stageScrollAt=Date.now()
 function scrollTo(y,ms,el){const w=el||Wn(),d=D();try{if(!el&&d&&d.documentElement)d.documentElement.style.scrollBehavior='auto';if(el)el.style.scrollBehavior='auto'}catch(e){}
  const y0=el?el.scrollTop:(w.scrollY||(d&&d.documentElement?d.documentElement.scrollTop:0)||0);
  return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();
- markScroll();const p=ease(Math.min(1,(n-t0)/ms)),v=y0+(y-y0)*p;
+ markScroll();const p=dolly(Math.min(1,(n-t0)/ms)),v=y0+(y-y0)*p;
  if(el){el.scrollTop=v}else{try{w.scrollTo({top:v,left:0,behavior:'instant'})}catch(e){w.scrollTo(0,v)}}
  p<1?requestAnimationFrame(f):res()})(t0)})}
 function scrollHTo(x,ms,el){const x0=el.scrollLeft;return new Promise(res=>{const t0=performance.now();(function f(n){if(abort)return res();
@@ -924,7 +975,10 @@ const A={
  async type(s){const e=find(s.to,s.idx);e.focus();if(s.clear)e.value='';for(const ch of s.text){if(abort)return;e.value+=ch;
   e.dispatchEvent(new Event('input',{bubbles:true}));await sleep(s.gap||85)}},
  async scroll(s){const el=s.in?find(s.in):null,base=el?el.scrollTop:Wn().scrollY;
-  const rr=s.to?find(s.to,s.idx).getBoundingClientRect():null,ot=el?el.getBoundingClientRect().top:0,vh=el?el.clientHeight:H;const y=s.to?(s.center?base+rr.top-ot+rr.height/2-vh/2:base+rr.top-ot-(s.off??120)):s.by!=null?base+s.by:s.y;await scrollTo(y,T(s.ms||1800),el)},
+  let y;
+  if(s.scene!=null){const sc=D().querySelector('#scene'),vh=Wn().innerHeight||H;const top=sc?sc.offsetTop:0,span=sc?Math.max(1,sc.offsetHeight-vh):4000;y=top+span*s.scene}
+  else{const rr=s.to?find(s.to,s.idx).getBoundingClientRect():null,ot=el?el.getBoundingClientRect().top:0,vh=el?el.clientHeight:H;y=s.to?(s.center?base+rr.top-ot+rr.height/2-vh/2:base+rr.top-ot-(s.off??120)):s.by!=null?base+s.by:s.y}
+  await scrollTo(y,T(s.ms||2400),el)},
  async hover(s){const e=find(s.to,s.idx);await approach(e,s);
   for(const t of['pointerover','pointerenter'])e.dispatchEvent(new(Wn().PointerEvent)(t,{bubbles:true,pointerType:'mouse'}));await sleep(T(s.hold||1000));armOut(s)},
  hold:s=>{try{const d=D();s.on?Object.defineProperty(d,'hidden',{get:()=>true,configurable:true}):delete d.hidden}catch(e){}},
@@ -1304,9 +1358,9 @@ async function start(){if(running)return;
 let tap=0;$('#stop').onclick=()=>{const n=Date.now();if(n-tap<500){if(running){abort=true;$('#cd').style.display='none'}else{fade.style.opacity=0;$('#panel').classList.remove('h')}}tap=n};
 $('#go').onclick=start;
 const loadClip=()=>{$('#scr').value=JSON.stringify(CLIPS[$('#clip').value]||CLIPS.clip1,null,1)};$('#clip').onchange=loadClip;$('#rs').onclick=loadClip;
-/* BUILD clips-v17-fix: script ab kabhi browser memory se restore nahi hoti - hamesha is file ka DEF load hota hai */
+/* BUILD clips-v18-cine: script ab kabhi browser memory se restore nahi hoti - hamesha is file ka DEF load hota hai */
 try{localStorage.removeItem('stg_scr')}catch(e){}
 $('#rs').click();
-$('#info').textContent='[BUILD clips-v17-fix] '+(isApp()?'App mode ON (fullscreen app) - recording ke liye best.':'Tip: Chrome menu > Install app, phir "Parda Stage" icon se kholo. Isse fullscreen + landscape bina black screen ke milta hai.');
+$('#info').textContent='[BUILD clips-v18-cine] '+(isApp()?'App mode ON (fullscreen app) - recording ke liye best.':'Tip: Chrome menu > Install app, phir "Parda Stage" icon se kholo. Isse fullscreen + landscape bina black screen ke milta hai.');
 syncModeUI();layout();drawCur();requestAnimationFrame(tick);
 </script></body></html>
