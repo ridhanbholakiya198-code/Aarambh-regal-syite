@@ -224,7 +224,7 @@ Promoter: Vision Realty (Aarambh Group). Architect: Nirav Vaghasiya, Urban Sense
 
 <script>
 (function(){
-var N=110,P='frames/f',cv=document.getElementById('cv'),cx=cv.getContext('2d'),im=[],ld=0,cur=-1,sm=0;
+var N=110,P='frames/f',cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high',im=[],ld=0,cur=-1,sm=0;
 var sc=document.getElementById('scene'),bar=document.getElementById('bar'),nav=document.getElementById('nav'),hint=document.getElementById('hint');
 var caps=[].slice.call(document.querySelectorAll('.cap'));
 function sz(){var d=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cur=-1;dr(sm)}
